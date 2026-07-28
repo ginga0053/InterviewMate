@@ -9,7 +9,7 @@ import type { QaPair } from "@/lib/interview/types";
 
 const items: QaPair[] = [
   { question: "自己紹介をお願いします。", answer: "山田と申します。" },
-  { question: "これまで担当した仕事について教えてください。", answer: "" },
+  { question: "学生時代に力を入れたことを教えてください。", answer: "" },
 ];
 
 describe("EVALUATION_SYSTEM_PROMPT", () => {
@@ -36,7 +36,7 @@ describe("buildEvaluationInput", () => {
     const input = buildEvaluationInput(items);
     expect(input).toContain("【質問1】自己紹介をお願いします。");
     expect(input).toContain("【回答1】山田と申します。");
-    expect(input).toContain("【質問2】これまで担当した仕事について教えてください。");
+    expect(input).toContain("【質問2】学生時代に力を入れたことを教えてください。");
   });
 
   it("空の回答は（回答なし）にする", () => {
