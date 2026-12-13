@@ -18,6 +18,7 @@ import {
 } from "@/lib/evaluation/schema";
 import { QUESTIONS } from "@/lib/interview/questions";
 import type { Evaluation, QaPair } from "@/lib/interview/types";
+import { enforceRateLimit } from "@/lib/security/rate-limit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -44,6 +45,13 @@ function parseAnswers(body: unknown): string[] | null {
 }
 
 export async function POST(request: Request) {
+  const limited = enforceRateLimit(request, {
+    scope: "evaluate",
+    limit: 5,
+    windowMs: 60_000,
+  });
+  if (limited) return limited;
+
   let apiKey: string;
   try {
     apiKey = getApiKey();

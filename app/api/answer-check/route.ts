@@ -13,6 +13,7 @@ import {
   type AnswerCheck,
 } from "@/lib/answer-check/prompt";
 import { QUESTIONS } from "@/lib/interview/questions";
+import { enforceRateLimit } from "@/lib/security/rate-limit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -80,6 +81,13 @@ async function requestCheck(
 }
 
 export async function POST(request: Request) {
+  const limited = enforceRateLimit(request, {
+    scope: "answer-check",
+    limit: 20,
+    windowMs: 60_000,
+  });
+  if (limited) return limited;
+
   let apiKey: string;
   try {
     apiKey = getApiKey();

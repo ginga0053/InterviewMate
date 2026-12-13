@@ -50,7 +50,7 @@ export function StartScreen({
         </li>
         <li className="fact">
           <span className="fact__value">0</span>
-          <span className="fact__label">保存データ</span>
+          <span className="fact__label">アプリ保存</span>
         </li>
       </ul>
 
@@ -88,6 +88,11 @@ export function StartScreen({
         {micStatus === "granted"
           ? "静かな場所とイヤホンの使用をおすすめします。"
           : "はじめに「マイクを許可」を押して、ブラウザの許可ダイアログで許可してください。"}
+      </p>
+
+      <p className="hint hint--center">
+        開始すると、マイク音声と文字起こしが回答判定・講評生成のためOpenAIへ送信されます。
+        このアプリ自身は面接内容を保存しません。
       </p>
 
       <details className="details">

@@ -8,6 +8,7 @@ import {
   getTranscribeModel,
   readOpenAiError,
 } from "@/lib/openai/config";
+import { enforceRateLimit } from "@/lib/security/rate-limit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -26,7 +27,14 @@ interface ClientSecretResponse {
   expires_at?: number;
 }
 
-export async function POST() {
+export async function POST(request: Request) {
+  const limited = enforceRateLimit(request, {
+    scope: "realtime-token",
+    limit: 5,
+    windowMs: 60_000,
+  });
+  if (limited) return limited;
+
   let apiKey: string;
   try {
     apiKey = getApiKey();
